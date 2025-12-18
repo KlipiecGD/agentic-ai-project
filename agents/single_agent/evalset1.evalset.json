@@ -1,0 +1,932 @@
+{
+  "eval_set_id": "evalset1",
+  "name": "evalset1",
+  "eval_cases": [
+    {
+      "eval_id": "casef99d85",
+      "conversation": [],
+      "session_input": {
+        "app_name": "single_agent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1766054381.501293
+    },
+    {
+      "eval_id": "case9adba9",
+      "conversation": [],
+      "session_input": {
+        "app_name": "single_agent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1766054399.354594
+    },
+    {
+      "eval_id": "case5cefe3",
+      "conversation": [
+        {
+          "invocation_id": "e-453bb1fb-c4ac-42c6-aa48-c7517049937d",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What is mcp main mission"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources. This open standard, introduced by Anthropic in November 2024, aims to bridge the gap between AI's internal knowledge and the dynamic, real-world information and functionalities available externally.\n\nKey aspects of MCP's mission include:\n\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of a Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\n**Technical Components, Data Formats, and API Standards:**\n\nMCP operates on a client-server architecture:\n*   **MCP Host:** The AI application or environment where the LLM resides (e.g., an AI-powered IDE).\n*   **MCP Client:** A component within the Host that manages communication with an MCP Server.\n*   **MCP Server:** An external service providing context, data, or capabilities to the LLM.\n\nThe protocol is divided into two layers:\n*   **Data Layer:** Defines JSON-RPC-based communication for lifecycle management and core primitives.\n*   **Transport Layer:** Outlines communication mechanisms and channels.\n\nMCP servers expose functionalities through \"primitives\":\n*   **Tools:** Executable functions (e.g., file operations, API calls, database queries).\n*   **Resources:** Data sources providing contextual information (e.g., file contents, database records, API responses). These are identified by Uniform Resource Identifiers (URIs).\n*   **Prompts:** Reusable templates for structuring LLM interactions.\n\nThe primary data format is **JSON-RPC 2.0** for client-server communication. Resources can be **UTF-8 encoded text** or **base64 encoded binary** (for images, PDFs, etc.). The MCP itself is an **open standard** drawing inspiration from the Language Server Protocol. Implementers are advised to incorporate robust security measures.\n\n**Concrete Examples of LLM Usage with MCP:**\n\nAn LLM can leverage MCP to interact with external systems in various ways:\n*   **Anthropic's Claude Desktop** uses local MCP clients to query MCP servers, enabling Claude to process files like CSVs based on user queries.\n*   An LLM connected to a **SQL database via MCP** can perform operations like summarizing large datasets through strategic queries, with MCP exposing database schemas. This allows the LLM to understand the database structure and formulate appropriate queries.\n*   MCP can also expose **API schemas, Git repositories, or issue trackers** directly to LLMs, enabling them to interact with these systems in a structured manner.\n\n**Development Status and Organizations Involved:**\n\nThe Model Context Protocol was introduced and open-sourced by **Anthropic** in November 2024, developed by David Soria Parra and Justin Spahr-Summers. Its development is rapid, with a planned next release and a release candidate in November 2025, focusing on asynchronous operations, statelessness, and scalability. An **MCP Registry** was launched in preview in September 2025.\n\nA wide range of prominent organizations are involved in its development and adoption:\n*   **Anthropic** (creator and open-sourcer)\n*   **Linux Foundation** (established the Agentic AI Foundation, with MCP as a foundational contribution)\n*   **OpenAI** (adopted MCP, contributed projects like ACP, Codex CLI, and SDKs, platinum member of Agentic AI Foundation)\n*   **Google** (including DeepMind and Google Cloud, platinum member of Agentic AI Foundation, maintains official Go SDK)\n*   **Block** (early adopter, founding contributor to Agentic AI Foundation)\n*   **Microsoft** (maintains official C# SDK, platinum member of Agentic AI Foundation)\n*   Other early adopters and development tools include **Apollo, Zed, Replit, Codeium, and Sourcegraph**.\n*   Popular AI platforms like **Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT** have also adopted the protocol. The broader developer community also actively participates through platforms like GitHub Discussions.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications.",
+                "thought_signature": "CokCAY89a19xTUCOVUNq0KDfJIDtTP1yAVFgBvQgHI4GhZt_dfzBcaHcBgXEvFKsWuMCKEakUNLDgnBcPTLaUtLd3gcX4HgIp8LXXJscXrriYrVAVxjD4ya6oe68I_JNgPaYZnpeGrx6YsJoKUP99F0oCGwKHNbArDlLWi8GatnO6SjFIRFa8kEi14sPUEfAmwpkFg40grjTfOsxT-EDW2OAqdS2LXZOT5dvom0W4JtIVEawS8Gi128-H26CXLQ8AKCP9K90YJvl7qvsTMj_PT3NtarPfPeAi0XEVdcSzzk2jBUvRDjp2xKAru6zCfk-7Wqi1ECa3UoSGJR5Ig9-vC3tdYkjwzl57ieayw=="
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-ab8eaeea-0a9f-41c7-81b5-f7aab1b2bb6e",
+                        "args": {
+                          "request": "mcp main mission"
+                        },
+                        "name": "websearch_agent"
+                      },
+                      "thought_signature": "CocCAY89a1-rSW22UzluNvwk7fDCaRadCeO_RsgW6u9tM9tGYQUD99SbWXtF5JIQuS2oERBaKXaXSx5gUPLYYdtPEn_vKJocZpvM5StQ0nAFF4AP1Gcnua8oOV3C9L7JZAi5SoLhA_bITdlbvCHkLpBnXnXomT8H5k6-kK0MS7LuzVPPHrc8taFCYjs-06x1sKPogjEH7wbKOiWFZGyJDxUwvs5mQuhtAGKOGCNBxtI5I_9wBpGhpYaf_n4muYgV0waxONauhgEcVr4ScBllnicH4fowPX-z_1qEP4gihQFgcNFMVEJjJqCwIL5F9IVcP-xFNI29YbeApITE9O3pw3ene3L2hSZtXo4="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-ab8eaeea-0a9f-41c7-81b5-f7aab1b2bb6e",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "The Model Context Protocol (MCP) is an open standard introduced by Anthropic in November 2024, with its main mission being to standardize the way artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources.\n\nKey aspects of MCP's mission include:\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-4737988f-9236-4124-933c-2bfbba7f1d25",
+                        "args": {
+                          "request": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, especially large language models (LLMs), integrate and share data with external tools, systems, and data sources. Key aspects of its mission include:\n\n*   **Bridging AI and external systems:** It acts as a universal connector, allowing AI applications to interact seamlessly with various data sources, tools, and services, eliminating the need for custom integrations.\n*   **Enabling dynamic context access:** MCP provides a standardized way for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information, overcoming the limitations of their training data.\n*   **Standardizing communication:** The protocol aims to address information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the context of a Multi-Agent Collaboration Protocol (also referred to as MCP), it enables multiple AI agents to work together efficiently towards a shared goal through communication, task delegation, and conflict resolution.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP addresses challenges of interoperability, scalability, and security, leading to more robust and modular AI architectures.\n\nEssentially, MCP's core mission is to enable AI models to transcend static knowledge and become dynamic agents capable of retrieving current information and taking action, thereby making them more accurate, useful, and automated in real-world applications."
+                        },
+                        "name": "critique_agent"
+                      },
+                      "thought_signature": "CswCAY89a19SMnFqSLmvaYqFHVl9YSC6HvwueCpak4jzlo9nmgWMmwyioRbwv6-VhLsQuK-0SxdTQiOHZ4agYSofIWSNKczOfRoAI7YSS1GaXQAG7jiAv2JAxnrBy_uE7obXnU3xKTOHwOHFuidb2UsOKsHGtnNj-y-25RgXxodfSq4-Ip11-6MMGJRBDx4u9j-JzcdbIbuwrinxpOStq0F5lkBJBbAyUXMrErb8QvXPNg0al_0pGjvUp3sULqXVOySpYx4N9P0wtdw28ZMdC2xdpI2xVOWVL5vOGfQnE6Ycms23OeW-cLlOnTKiPtas1KK4Eu02ggpyf21LOBSNTL1B26HrNvUm4Ozu8R9t9jZf5JrzLQKVuoeuqZ9m79kUYX0w8ULqeg7f_3jDiILPmWmHuQM3WS43HtlibucX5Ecj3FfDuMIH39PBqhrVJFI="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-4737988f-9236-4124-933c-2bfbba7f1d25",
+                        "name": "critique_agent",
+                        "response": {
+                          "completeness_score": 7.0,
+                          "relevance_score": 10.0,
+                          "clarity_score": 9.0,
+                          "depth_score": 7.0,
+                          "identified_gaps": [
+                            {
+                              "gap": "The response describes what MCP aims to do, but lacks details on the specific technical mechanisms, data formats, or API specifications that constitute the 'protocol' itself.",
+                              "severity": "critical"
+                            },
+                            {
+                              "gap": "While the mission states AI systems will integrate with external tools, concrete examples of how an LLM would specifically utilize MCP to interact with a particular tool or data source are missing.",
+                              "severity": "medium"
+                            },
+                            {
+                              "gap": "The response does not mention the current status of the Model Context Protocol (e.g., if it's a proposed standard, under development, or widely adopted) or who is developing/promoting it.",
+                              "severity": "low"
+                            }
+                          ],
+                          "follow_up_queries": [
+                            "What are the specific technical components, data formats, or API standards that define the Model Context Protocol?",
+                            "Can you provide a concrete example of how an LLM would use MCP to interact with a specific external database or software application?",
+                            "What is the current development status of the Model Context Protocol, and which organizations or entities are involved in its creation or promotion?"
+                          ],
+                          "reasoning": "The response effectively outlines the mission and key aspects of the Model Context Protocol, scoring high on relevance and clarity due to its well-structured points. However, its completeness and depth are moderate because it describes the 'what' and 'why' very well but lacks the 'how.' It doesn't delve into the technical specifications or concrete examples of the protocol in action, which are crucial for understanding a 'protocol.' This omission leaves critical gaps regarding the practical implementation and nature of MCP."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-0b91bd80-9535-4d80-8dd6-d6ad11c786ae",
+                        "args": {
+                          "depth_score": 7,
+                          "completeness_score": 7,
+                          "clarity_score": 9,
+                          "relevance_score": 10
+                        },
+                        "name": "calculate_quality_score"
+                      },
+                      "thought_signature": "CokCAY89a1_Ut8WXMEbadgecnVn0HeLce08yq12nQFDM1QYxecZaT7LD_jxOQy0-tOP2klk9Wb9Y4dy8MJQ1vnSPYPi3PxazMirpNm8zWMwjgSLuLGda1Pf4S0gh3z2PAN890PEDTi5wJ-7gHEgw_v8mRVJpKG_rM6mEVvzDFeFmDHvRZduiOcJr-oc0rSyjbYDUKJ2CTCQnhgRR4hW9YuNlo8t_TcbQ8iwLZUMjX0C8M6YlasyVoEaBc6ZbAgnxMqq5-HUzHSUX8pm00-ItPkw16s_Xj5qqT8tPHrmcJFMrhQvwFjcPMC79EpIU-mezkgME_kP-vWXU2X8a4UPzQYx8-TV2eOES6wq9bg=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-0b91bd80-9535-4d80-8dd6-d6ad11c786ae",
+                        "name": "calculate_quality_score",
+                        "response": {
+                          "final_score": 0.825,
+                          "breakdown": {
+                            "completeness": 7,
+                            "relevance": 10,
+                            "clarity": 9,
+                            "depth": 7
+                          },
+                          "weights_used": {
+                            "completeness": 0.25,
+                            "relevance": 0.25,
+                            "clarity": 0.25,
+                            "depth": 0.25
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-35b30fcd-8a85-477b-82fa-499dc72f1955",
+                        "args": {
+                          "medium_gaps_count": 1,
+                          "iteration_count": 0,
+                          "quality_score": 0.825,
+                          "low_gaps_count": 1,
+                          "critical_gaps_count": 1
+                        },
+                        "name": "decide_refinement"
+                      },
+                      "thought_signature": "CrMCAY89a1_Y-G4sE6AFpA6VSnRdc_RLelcV9bi6ipaQlaH0MX66k0W9MLz_Wysy_U2Th9vC22Y_kZPsuqzEewjt-uioESEX8yGVacKZ_5IgGHEQjdJF3vwyuy0hsYV1ETt2t18MLw0zXgMa_GPyUZzSkteZjSwGrp9TyuVArSt2qhm2O2SGvG11OjaECvCHhOJprWKW5ISoLnzNmEL1HdokQqwKWwLcmvsj3g5rX0VwCxQ_2PAy5QGxI_PBQX24N8NGqG4JQ_Mlt9IBkCc7pQSIp29j2PbTN1xdNMPiUMybgO3VJH83ujlpGX945u1guYUixhbhMs-oogD8yvaFy2GSzSwfaYknsbrfTma8w-asDTD9HZvPcSdlbNwTXGEw8lRvILHUvV5uqQ1YO5cKReABuo9M5w=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-35b30fcd-8a85-477b-82fa-499dc72f1955",
+                        "name": "decide_refinement",
+                        "response": {
+                          "needs_refinement": true,
+                          "reason": "Found 1 critical gap(s) that must be addressed.",
+                          "triggered_rule": "critical_gaps_present",
+                          "gap_summary": {
+                            "critical": 1,
+                            "medium": 1,
+                            "low": 1,
+                            "total": 3
+                          },
+                          "iteration_status": "0/2"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-2c23e2d0-fdde-4cc4-801d-2d39afefc342",
+                        "args": {
+                          "request": "Model Context Protocol technical components data formats API standards"
+                        },
+                        "name": "websearch_agent"
+                      },
+                      "thought_signature": "CvMFAY89a18yah3N_eZmEjvSf3LOAAd_6cBzbBUAuChkkbUse72peKsHI0lVGgxl4xEGk8QPekymKb_iBvESujNHLyww-Z-3P5YiZ2Bmbj8TX00doY7kMCci3ssnv5sE0Be8YWmL6dNfR2Ylrh505THIlJmbw87_D2-X9b0IZqTUzeCPsP4khHXt25BO2EjQkWuTC_AlarFhQAhhhF---vIn3LSbG6SXdgBZRfm9lHnhsyDiWT72XjXlqYsELX9Ghbkl1HKKyOo2PK117_-0WC-RUfIyAn6dSrKvToN0JpP8W00kccNnKBltXoRhKz9Ul0sVZw5VoZUuy0gbP3Gxpl7ff83mGNZJHSZ7q-F3b3azBlDkuYYRf2Eb4glTVdpGJ_-aH2zFCuhwSfonXuQwcbpxYcvjZKdn7ji2jHdRVZSB77NM-HUux20URReFbdDfT68m3J6akk2-ac1OixnDZNXl5kL3uQR58ls7wNjPlhPb0buHofrI22g5PNOvRuuDYSKrmo6EqRMAEZqsoOnYNDv4lis-m_8SOnYBDp1Q_BWP0bKcq-VHY1wxIZBuVmMwPxTZP-kNn3GHhwnAnuCGlPWjTJChY548wcD85GoZJmpR-8BI1mcaIsAb9rAP11BOtqJXeyIu_VdNg4CQEe9Ayu-B-So2sXTMku4AuV50896eNhk4l_DujU3ACnb4TEmWnT8_mbjj5dmQ7SuGdjlabdVGv3QCcCQlJIXk2IfXTleB1OjCoF1a-JPPwkT9h1W74QouACLKx36v-owTEtl1gMAdjh4qHfS07bkS_FWuitg8ctA00AdC5Y3wsm5kaS8rNgfNtLvzmTACqW16uuwB_cNzVs6dhpN93DRQeAjaQLMGSoknW8NV2TXg8NK-cQogIqkHA_36763HDF_wm3uf37TzAFm0vZ253Jrh2q0GEtZ_Rzi7g7fkG0T6apuojBmTu3NcJGCOqk4k11Q5ce9_bz7Rh6CY1LKk0KcjIYKf1Q5Zsrt_SjY="
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-e1327616-da43-4e70-8c08-c4e0c92dc2a5",
+                        "args": {
+                          "request": "LLM use case Model Context Protocol external database software application example"
+                        },
+                        "name": "websearch_agent"
+                      }
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-81930155-5d87-4ab5-8be9-7afee4ea41f9",
+                        "args": {
+                          "request": "Model Context Protocol development status organizations involved"
+                        },
+                        "name": "websearch_agent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-2c23e2d0-fdde-4cc4-801d-2d39afefc342",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "The Model Context Protocol (MCP) is an open standard, introduced by Anthropic in November 2024, designed to standardize how Artificial Intelligence (AI) systems, particularly Large Language Models (LLMs), integrate and share data with external tools and services. It functions as a universal adapter, bridging AI models with diverse data sources and capabilities.\n\n### Technical Components\n\nThe MCP is structured around a client-server architecture, comprising several key components:\n\n*   **MCP Host:** This refers to the AI application or environment where the LLM resides, such as an AI-powered Integrated Development Environment (IDE) or a conversational AI.\n*   **MCP Client:** A component embedded within the Host application, responsible for managing communication with a specific MCP Server. It handles the protocol-level details and acts as an intermediary between the Host's logic and the external Server.\n*   **MCP Server:** This is an external service that provides context, data, or capabilities to the LLM.\n\nThe protocol itself is divided into two layers:\n*   **Data Layer:** This layer defines the JSON-RPC based protocol for client-server communication, including lifecycle management and core primitives.\n*   **Transport Layer:** This layer outlines the communication mechanisms and channels that facilitate data exchange between clients and servers, encompassing connection establishment, message framing, and authorization.\n\nMCP servers expose core functionalities through \"primitives\" to clients:\n*   **Tools:** These are executable functions that AI applications can invoke to perform specific actions, such as file operations, making API calls, or querying databases.\n*   **Resources:** These represent data sources that supply contextual information to AI applications. Examples include file contents, database records, API responses, live system data, images, and PDF documents.\n*   **Prompts:** These are reusable templates designed to structure interactions with language models, like system prompts or few-shot examples.\n\nAdditionally, Software Development Kits (SDKs) are provided to aid developers in building both MCP clients and servers.\n\n### Data Formats\n\nThe primary data format utilized within the Model Context Protocol is **JSON-RPC 2.0**, which serves as the underlying Remote Procedure Call (RPC) protocol for client-server communication in the data layer.\n\nFor **Resources**, MCP supports two main content types:\n*   **Text resources:** These contain UTF-8 encoded text data, suitable for source code, configuration files, log files, JSON/XML data, and plain text.\n*   **Binary resources:** These contain raw binary data, typically base64 encoded, and are used for formats such as images, PDFs, and audio/video files.\n\nResources are identified using **Uniform Resource Identifiers (URIs)**, following a format like `[protocol]://[host]/[path]`.\n\n### API Standards\n\nThe Model Context Protocol is an **open standard** that aims to provide a unified framework for AI integration, drawing inspiration from the Language Server Protocol. The base protocol's message format adheres to **JSON-RPC 2.0**.\n\nWhile the MCP itself does not enforce security at the protocol level, implementers are strongly advised to incorporate robust consent and authorization flows, clearly document security implications, apply appropriate access controls and data protections, and adhere to general security and privacy best practices in their integrations."
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "adk-e1327616-da43-4e70-8c08-c4e0c92dc2a5",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "Large Language Models (LLMs) are increasingly integrated with external databases and software applications to enhance their capabilities beyond their initial training data. This is achieved through various architectural patterns and protocols, enabling LLMs to access, process, and generate responses based on up-to-date and domain-specific information. Key approaches include Retrieval-Augmented Generation (RAG), Agentic AI, and the emerging Model Context Protocol (MCP).\n\n**1. Retrieval-Augmented Generation (RAG)**\nRAG is a widely adopted technique that augments an LLM's knowledge by retrieving relevant information from external data sources before generating a response. This helps mitigate issues like hallucinations and outdated information in LLMs.\n\n*   **How it works:**\n    1.  **Indexing:** External data (documents, database records) is processed, chunked, and converted into numerical representations called embeddings. These embeddings are stored in a vector database.\n    2.  **Retrieval:** When a user queries, the system retrieves the most relevant data chunks from the vector database based on the query's similarity to the stored embeddings.\n    3.  **Generation:** The retrieved information is then provided to the LLM along with the original query, allowing the LLM to generate a context-rich and accurate response.\n*   **Software Application Example:** Frameworks like **LangChain** simplify RAG implementation by providing components to connect to external sources like vector databases and other data repositories. For instance, a business intelligence chatbot might use RAG to query unstructured market reports stored in a vector database.\n\n**2. Agentic AI**\nAgentic AI systems empower LLMs to act as autonomous agents, dynamically deciding which external tools and data sources to query based on the user's intent.\n\n*   **How it works:** An LLM Agent Controller determines if a request requires data from a SQL database, a vector database, or an external API. It then executes the necessary queries or API calls and aggregates the responses.\n*   **Software Application Example:** A business intelligence chatbot using Agentic AI could retrieve customer transaction records from a relational database (e.g., PostgreSQL, MySQL), query unstructured market reports from a vector database (e.g., FAISS, Pinecone), and fetch real-time stock prices from an external API, then synthesize these into a comprehensive answer.\n\n**3. Model Context Protocol (MCP)**\nThe Model Context Protocol (MCP), spearheaded by Anthropic and OpenAI, is an open standard designed to standardize how LLMs connect to external tools, data sources, and APIs. It acts as a universal adapter, reducing the need for custom integrations for every use case.\n\n*   **How it works:** MCP employs a client-server architecture. An AI-powered application (MCP Host) runs an MCP client, which connects to multiple MCP servers. Each MCP server exposes various tools (e.g., to run SQL queries, make API calls, execute scripts) to interact with specific data sources like databases (SQL/NoSQL) and web services. The LLM analyzes the user's prompt, selects the appropriate tool(s) from the MCP client's list, and the MCP server executes them, returning the results to the LLM.\n*   **Software Application Example:** **Anthropic's Claude Desktop** is an early adopter, allowing its LLM to run MCP clients locally. Users can configure connections to MCP servers, enabling Claude to automatically query those servers if a conversation requires it, such as asking \"What's in this CSV file?\" and having the MCP server process the file. Another example could involve an LLM connected to a SQL database via MCP, enabling it to perform operations like summarizing large datasets through strategic queries rather than directly ingesting all data into its context window. MCP can expose database schemas, API schemas, and even access to Git repositories or issue trackers to LLMs.\n\n**Context Window and External Databases**\nThe LLM's context window is its working memory, determining how much information it can process at once. While advancements are increasing context window sizes, directly feeding large external datasets can be inefficient or lead to information overload. Therefore, strategies are employed to effectively use external databases:\n\n*   **Summarization and Intelligent Sampling:** When querying large databases, instead of presenting raw data, LLMs can be provided with strategic summaries, key statistics, or intelligently sampled data to fit within the context window while still deriving insights.\n*   **In-context Database:** Researchers are exploring the concept of an \"in-context database\" where LLMs themselves perform CRUD (Create, Read, Update, Delete) operations on dynamic structural data presented within their context, acting as a lightweight alternative or complement to traditional external databases, especially in RAG settings.\n\nThese approaches collectively allow LLMs to leverage vast amounts of external, dynamic information, making them more powerful and versatile in real-world applications."
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "adk-81930155-5d87-4ab5-8be9-7afee4ea41f9",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "The Model Context Protocol (MCP) is an open standard designed to facilitate seamless, secure, and two-way connections between artificial intelligence (AI) applications, particularly large language models (LLMs), and external data sources and tools. Introduced and open-sourced by Anthropic in November 2024, MCP acts as a universal adapter, standardizing the interaction between AI and diverse external systems.\n\n**Development Status:**\nThe Model Context Protocol was initially unveiled in November 2024. Since its introduction, MCP has been undergoing rapid evolution, with a planned next release scheduled for November 25, 2025, and a release candidate expected on November 11, 2025. Key areas of current development include:\n*   **Asynchronous Operations:** The protocol is being enhanced to support asynchronous operations, allowing servers to manage long-running tasks more efficiently.\n*   **Statelessness and Scalability:** Efforts are focused on improving statelessness and scalability to better support enterprise-level deployments of MCP servers.\n*   **MCP Registry:** A registry for MCP servers launched in preview in September 2025 and is moving towards general availability to provide a community-driven platform for discovering and sharing servers.\n*   **Technical Standardization:** A \"Standards Track\" on GitHub is maintained to transparently track proposals and their progression into the official MCP specification.\n\n**Organizations Involved:**\nA wide range of prominent organizations are involved in the development and adoption of the Model Context Protocol:\n*   **Anthropic:** As the creator, Anthropic introduced and open-sourced MCP. The protocol was developed by David Soria Parra and Justin Spahr-Summers at Anthropic.\n*   **Linux Foundation:** On December 9, 2025, the Linux Foundation announced the establishment of the Agentic AI Foundation (AAIF), with MCP being a foundational contribution.\n*   **OpenAI:** Has adopted MCP and contributed projects like ACP, Codex CLI, and SDKs to further the open agentic ecosystem. OpenAI is also a platinum member of the Agentic AI Foundation.\n*   **Google (including Google DeepMind and Google Cloud):** Adopted MCP, is a platinum member of the Agentic AI Foundation, and actively maintains the official Go SDK for MCP.\n*   **Block:** An early adopter that integrated MCP into its systems and is a founding contributor to the Agentic AI Foundation.\n*   **Microsoft:** Maintains the official C# SDK for MCP and is a platinum member of the Agentic AI Foundation.\n*   **Other Early Adopters and Development Tools:** Companies such as Apollo, Zed, Replit, Codeium, and Sourcegraph are working with MCP to enhance their platforms. Popular AI platforms like Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT have also adopted the protocol.\n*   **Community:** The development of MCP encourages active participation and feedback from the broader developer community through platforms like GitHub Discussions."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources. This open standard, introduced by Anthropic in November 2024, aims to bridge the gap between AI's internal knowledge and the dynamic, real-world information and functionalities available externally.\n\nKey aspects of MCP's mission include:\n\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of a Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\n**Technical Components, Data Formats, and API Standards:**\n\nMCP operates on a client-server architecture:\n*   **MCP Host:** The AI application or environment where the LLM resides (e.g., an AI-powered IDE).\n*   **MCP Client:** A component within the Host that manages communication with an MCP Server.\n*   **MCP Server:** An external service providing context, data, or capabilities to the LLM.\n\nThe protocol is divided into two layers:\n*   **Data Layer:** Defines JSON-RPC-based communication for lifecycle management and core primitives.\n*   **Transport Layer:** Outlines communication mechanisms and channels.\n\nMCP servers expose functionalities through \"primitives\":\n*   **Tools:** Executable functions (e.g., file operations, API calls, database queries).\n*   **Resources:** Data sources providing contextual information (e.g., file contents, database records, API responses). These are identified by Uniform Resource Identifiers (URIs).\n*   **Prompts:** Reusable templates for structuring LLM interactions.\n\nThe primary data format is **JSON-RPC 2.0** for client-server communication. Resources can be **UTF-8 encoded text** or **base64 encoded binary** (for images, PDFs, etc.). The MCP itself is an **open standard** drawing inspiration from the Language Server Protocol. Implementers are advised to incorporate robust security measures.\n\n**Concrete Examples of LLM Usage with MCP:**\n\nAn LLM can leverage MCP to interact with external systems in various ways:\n*   **Anthropic's Claude Desktop** uses local MCP clients to query MCP servers, enabling Claude to process files like CSVs based on user queries.\n*   An LLM connected to a **SQL database via MCP** can perform operations like summarizing large datasets through strategic queries, with MCP exposing database schemas. This allows the LLM to understand the database structure and formulate appropriate queries.\n*   MCP can also expose **API schemas, Git repositories, or issue trackers** directly to LLMs, enabling them to interact with these systems in a structured manner.\n\n**Development Status and Organizations Involved:**\n\nThe Model Context Protocol was introduced and open-sourced by **Anthropic** in November 2024, developed by David Soria Parra and Justin Spahr-Summers. Its development is rapid, with a planned next release and a release candidate in November 2025, focusing on asynchronous operations, statelessness, and scalability. An **MCP Registry** was launched in preview in September 2025.\n\nA wide range of prominent organizations are involved in its development and adoption:\n*   **Anthropic** (creator and open-sourcer)\n*   **Linux Foundation** (established the Agentic AI Foundation, with MCP as a foundational contribution)\n*   **OpenAI** (adopted MCP, contributed projects like ACP, Codex CLI, and SDKs, platinum member of Agentic AI Foundation)\n*   **Google** (including DeepMind and Google Cloud, platinum member of Agentic AI Foundation, maintains official Go SDK)\n*   **Block** (early adopter, founding contributor to Agentic AI Foundation)\n*   **Microsoft** (maintains official C# SDK, platinum member of Agentic AI Foundation)\n*   Other early adopters and development tools include **Apollo, Zed, Replit, Codeium, and Sourcegraph**.\n*   Popular AI platforms like **Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT** have also adopted the protocol. The broader developer community also actively participates through platforms like GitHub Discussions.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications.",
+                      "thought_signature": "CpsUAY89a1-c1y8C1mfSXFTtAzEPgRpZUPq5ZnRb_Qxp9k3GpYE2Xlzz1dpZHb0o7etjR3U0NKFXVx9oH4sQdSCCJlHt1-ErNql5jwNppwWl3NXd2oI2CI_N762PICb5fWRQhMxadHJmiftpwXbHIr8cxbHymRKDP_o96gCk5uY6GXEgWW2BeTAuJ0im5qGd0mF7X29LqldtWwhZjBktkVwG4ohgFRkVxu_zfimtdnOfyNUHrdw6OM4wEurLbxb5dbqxJ6aFSINLHXu8b5nDavlCx1uOEWibWu-eyg-7P0HdlmHh0XY_-tLoUL6zJVBSoQwfxYLlit1-OivfdpqPp9mDicbaSW_z-Oae60ATymCdpWvuDt8YLnbm-auPuFM3jc_Gms14OGE5DxDx0LFFTrDLjSf3rWucHGIIfE4DR_ZOD76GrruUcal3WpiR6imXbwGXIr2YeDwIx4PzqwE6thqyzE8POxERewqWisPLfCwo4uEe8Hj5llh7EdjQ0QtbsEjZ2jEYFgg5qkJIYvYOtcHVo2jmGrVr38hMbhDph7m-j7s_94tPYfnvslXC2urja6LDENRwJCNqbSVEjiZXEpxKyYTdwjI2WwBAL75aLMFDtJoS8WDL5KbH9zP9DL_p80xdyHwYD-p1MSY3V9yiZLEjTKAeLJA0I-JA3EyXUCtzu_oxhgThUxHftiWtHhQTyErL677SVSZYTPiWgc0M9A2o2rUViQheLZeIiR1U8nteHH-rN2KOgCe0i1SpppGydDntXhm1Flj_4KDjyChbIKBJVAdtBlvUlkvv2SiJ7_blaQlRAkSHjqGxtBPRCuwc2mm7TzaZgyXCstjUGLYOl3WxAJU4aLL4Cxh9TcD_goArbedUPUM0YdFTolEVSRD5iBp53XB61MtEZ3rbrUt0E9DXP59MFkuLI-Q41NYyggrX2c50AIUIBbg81mo54TAswW--iLO9FhygZtd2VG-0GfrkXmsjSS3OGCZcUEjIzQletTPevF7WGlH5sDsVYXfhViDHU_WnslK20vEAwB9E7n4Xh2cj514gsSu2vXD9bwoDtQIyqIYQAH1tGHwl2a4HyktP6lGBnkJPyO31Z0oa0nML25V98BCIPUiwtF115HMmXyPgJ_6MG0rKsRhrhaI-UiDGJ7OiAObhqns5Qs5PJrILwgxN1mzVZ6uHGl2smc9UhkWNZG6AfscvnpS1Nx2TdbEIDcd9tow7mSApCN3UA3rX4Rm2PYbWfbb8m1Vz8FXh2nAjP0AC5ok9KKCp00ikLkS2MTEsKRZ-9j5vfbtdWAVLAYIxKCDZIWdouBT7o8zwjTtNpuyzN_aOU3Hsfpl4Wu8tMIJ9nTYkeXFDSQWgy3lpowk3VuF48fbLGWlVY-6c6EtPZgFM2I7B7bJolxHtnCY3ZngO5uPwq0VyKR98MjdMiz85lsPW2V3iriDx0a56jBsaqaw2r-J26fXBrrJpRpgAvrNxamY-hP__okICb6DoxTNtG8TrhfvfWQzoj2zVPNNDueUq7gcv0MOtmOBtWlFCb8MuyuX2k9gph5svp9fDrY4N65c_V2lELb05jkCsWl0oF4ylLSI8LcVxz7fJ1_XrHnQ8PLBEQO0EnKqZdY_lAhUGrbbBLl-7AS0azDmcnqXq51RNyMEI20og2HfFOGNue3Ub0DZPLk9GCnDBxUy2UCmwrtnGu4paSk2Mm87HKtI0xvTHjGeptMxJYStz78RjRluIHP89LCxs6BnKK7TEjDKlMp8O7Z9zzSbFzpoAFdrDRstzML5WK2mPffbvyPIRF5qGgZxNZu33MkYwRMBIIuqG6m1DWK9_8gw0RmBzrPHN0QyzaJkHWnU5LrlFO33Vzk9xkanl1NYS0xNn8BOA8TB9b4q1214oVBBG9qZ1cIu4qoMKDtGK0aaTdLzlHMIk4nM8Z-UA5eIDIgTwH_cDFWZDP2rPt2kkacoIAT-PGXY-1ZvH54Ih_P3NsND_c_QZ99Dxc7cJHx0uKYc6h2JcGdR1pTUhA2xRvnhK3Q4-PpLnG59LMStox4ZJ9aFt03VCgo5U5ylcWZsns4Xnt7EaifASfPXB2h5uesoqoePJ9EXAQJGXEn3QlfIlonRl3ERO3ZoHwIHepTlUgicDco5WnqjSute8oCjED5ctT5kkMR6Ev7nxXecW3jwurzs6pzGNBhjCe1JyRzQIwgZf6t3iDGSZGAFQslcw08zXT4Ay-sUjSwkORTCO3CvamkNpbaoTvDjC9jpM79diADYHhzOlJf3uB3kVGDFd4IPf5jdFfVQpHMT9ijsCwGrHyBzrsRzkOdScIibLP5huPIFJsGbufVh4h9DKWyu1i2goSLq-XGu0XxFnQtcc6A9a0rsmwK1b2TfEGXbmcnnr4f8B0BPeYfiTOPpfKBdtK6Z8ygGv7PKM91DJfMz0e09RLx7NErQKr8Hi47bBZDN_IK5VV43AB3m5ZsnVEmM_-OhTtr7SPg8rd1g1xK_E_vhEPG-q9a6_KU6sBD6YN7VegkSFLwlKFhwdJcWHj5XyhZaBX6iqzF0qJRVhFbDAznNuzid6su1EnzG2EUOz04aX2mMTKL8ZfmuH8-enYLP-myPlkdoabTGGv9Ie4vu8Y9p8ZC2T8WmlF2SJctFgeQRCA2L3nDe8OSuXl8v7dTsu6lB8Og4JCNySNGQAuZWYIk5Y8TWAEAhBSpDUjpXkLCstGwhIXWhdQEH-leaGwTZhw4mq_b35FfKnPf7gHZuI2CE3xId1hDVrLIQn9hF7O0OqcwOrDnOV8cfCTgUwm0CZCMU3f423cyYaUpszkfDHtOdN4aXdyqm8o6XEjHewj4Dhg4L9yl4uOQNgYHvWIqzj1QQcP_SGNmeCRY_NBQEJvxdDQ_38jLaser9QcL039Xd7-ZMwcixAysWvT0r9ZsEDMJYbtgFL3H0_wesw29TdTYL06Gn4BwHoIDVub-jERbo13o9BQjN5IvO265AjhN_yVS3fjxHj-krCqMhuaRYVrn9iKrF2IQgBTnN3L8MCHz6dUN84vNX89iK4QwAPjyVXtoEYc5JeM12z59bfO9rXUL2ThTfSYK2wwx2RVERgJutkhbmS5S46qZ6fyJUmLlkMgf6qKgRy5E40fM3hATUArDre2RlJrkL5buSBU8L8CJX7z5HMTdx-JtBuEWLiYAvV4H17QJ61q82DUKR5mokd9tS2cIps-_SPw2avYyrADALBbfGb-8hVgUXDW9I61sQ1XjZ7QrxVkMqL1Lo_ka_FdhmueYYGf95rH4o30C9kO5s-RfwR3a_M6trtqPxjosN_n86T3yv-pgiz-bKEfNVSoy2Qu9pHEfkIkS_mWWdEUg2yqbMH--IqoX2xYMP8XR5xFJur6l3sybxRSg0Gq67_MpSAPl341CB-r5k6ASHfIGVF4H1byq9UhcHpxSu-shk_KcBxw5sZA1B4bfJqojlom_wGSA=="
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-bd3f7502-b8a6-49c3-ba52-7532438f09d4",
+                        "args": {
+                          "request": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources. This open standard, introduced by Anthropic in November 2024, aims to bridge the gap between AI's internal knowledge and the dynamic, real-world information and functionalities available externally.\n\nKey aspects of MCP's mission include:\n\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of a Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\n**Technical Components, Data Formats, and API Standards:**\n\nMCP operates on a client-server architecture:\n*   **MCP Host:** The AI application or environment where the LLM resides (e.g., an AI-powered IDE).\n*   **MCP Client:** A component within the Host that manages communication with an MCP Server.\n*   **MCP Server:** An external service providing context, data, or capabilities to the LLM.\n\nThe protocol is divided into two layers:\n*   **Data Layer:** Defines JSON-RPC-based communication for lifecycle management and core primitives.\n*   **Transport Layer:** Outlines communication mechanisms and channels.\n\nMCP servers expose functionalities through \"primitives\":\n*   **Tools:** Executable functions (e.g., file operations, API calls, database queries).\n*   **Resources:** Data sources providing contextual information (e.g., file contents, database records, API responses). These are identified by Uniform Resource Identifiers (URIs).\n*   **Prompts:** Reusable templates for structuring LLM interactions.\n\nThe primary data format is **JSON-RPC 2.0** for client-server communication. Resources can be **UTF-8 encoded text** or **base64 encoded binary** (for images, PDFs, etc.). The MCP itself is an **open standard** drawing inspiration from the Language Server Protocol. Implementers are advised to incorporate robust security measures.\n\n**Concrete Examples of LLM Usage with MCP:**\n\nAn LLM can leverage MCP to interact with external systems in various ways:\n*   **Anthropic's Claude Desktop** uses local MCP clients to query MCP servers, enabling Claude to process files like CSVs based on user queries.\n*   An LLM connected to a **SQL database via MCP** can perform operations like summarizing large datasets through strategic queries, with MCP exposing database schemas. This allows the LLM to understand the database structure and formulate appropriate queries.\n*   MCP can also expose **API schemas, Git repositories, or issue trackers** directly to LLMs, enabling them to interact with these systems in a structured manner.\n\n**Development Status and Organizations Involved:**\n\nThe Model Context Protocol was introduced and open-sourced by **Anthropic** in November 2024, developed by David Soria Parra and Justin Spahr-Summers. Its development is rapid, with a planned next release and a release candidate in November 2025, focusing on asynchronous operations, statelessness, and scalability. An **MCP Registry** was launched in preview in September 2025.\n\nA wide range of prominent organizations are involved in its development and adoption:\n*   **Anthropic** (creator and open-sourcer)\n*   **Linux Foundation** (established the Agentic AI Foundation, with MCP as a foundational contribution)\n*   **OpenAI** (adopted MCP, contributed projects like ACP, Codex CLI, and SDKs, platinum member of Agentic AI Foundation)\n*   **Google** (including DeepMind and Google Cloud, platinum member of Agentic AI Foundation, maintains official Go SDK)\n*   **Block** (early adopter, founding contributor to Agentic AI Foundation)\n*   **Microsoft** (maintains official C# SDK, platinum member of Agentic AI Foundation)\n*   Other early adopters and development tools include **Apollo, Zed, Replit, Codeium, and Sourcegraph**.\n*   Popular AI platforms like **Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT** have also adopted the protocol. The broader developer community also actively participates through platforms like GitHub Discussions.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications."
+                        },
+                        "name": "critique_agent"
+                      },
+                      "thought_signature": "Cv8BAY89a1_0GelE8BGOGtXd89ErAZGmfP7S6JvPw9nbczNx7TlMtUmxyXs8XMQQKO8BOVijQvPx-Ngdfv70e5haa4jfDg-IPCzI1jwHCMy7UFybSAs6JuWT7iZnk_DeDvjibOJ-ekkJwPJGOQr_hyTkKSpnBRaat4qK8msP2rihUmcCFLZN4ALauUnxEHA8V3tjOiz6wyun0YScGrwn2fusFBgjQ0WKoZpiTS00k738dcbnTNBcW1i0xNy69ksimWPjXiU6AgYjvuLRPGYRf79CC9Uam8M-c3Hg4FTHbFAA8_RjsybMDAuNssVLKPN5Xtj8OyJj0rF2hE-R1RmkKZvi"
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-bd3f7502-b8a6-49c3-ba52-7532438f09d4",
+                        "name": "critique_agent",
+                        "response": {
+                          "completeness_score": 9.0,
+                          "relevance_score": 10.0,
+                          "clarity_score": 9.0,
+                          "depth_score": 8.0,
+                          "identified_gaps": [
+                            {
+                              "gap": "Lack of detailed explanation on recommended security measures within the MCP framework beyond a general advisory.",
+                              "severity": "medium"
+                            },
+                            {
+                              "gap": "The relationship and distinction between 'Model Context Protocol' (MCP) and the broader 'Multi-Agent Collaboration Protocol' (also referred to as MCP) could be clarified for better understanding.",
+                              "severity": "medium"
+                            },
+                            {
+                              "gap": "More concrete examples or structure of how 'Prompts' as primitives are used or defined within MCP.",
+                              "severity": "low"
+                            }
+                          ],
+                          "follow_up_queries": [
+                            "What specific security features or best practices are recommended within the MCP framework to ensure robust data protection and privacy when LLMs interact with external systems?",
+                            "Can you elaborate on the relationship between 'Model Context Protocol' and 'Multi-Agent Collaboration Protocol'? Is the former a subset or foundational component of the latter, or are they distinct but related concepts?"
+                          ],
+                          "reasoning": "The response provides a highly relevant and clear overview of the Model Context Protocol, covering its mission, technical aspects, and adoption. It is well-structured and easy to understand, earning high scores for relevance and clarity. While it offers good depth for an introductory text, it could benefit from more detailed information on security measures and a clearer explanation of the dual meaning of 'MCP' to fully address potential ambiguities and provide a more comprehensive understanding of the protocol's implications and scope."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-80e377f0-f87a-42ff-a7e4-446bb70ee7bb",
+                        "args": {
+                          "depth_score": 8,
+                          "completeness_score": 9,
+                          "clarity_score": 9,
+                          "relevance_score": 10
+                        },
+                        "name": "calculate_quality_score"
+                      },
+                      "thought_signature": "Cu8CAY89a1--i3EME9v2xZjzbhIqCOLH3tpK9m3jryem83Cp4HMMKJjHfpEqGLCWdRFtBF5AjNscCGho1-bKCWJ0mh_N4WWhPjkp2wCoOCDyfr6Mboi9hV76DXwYCR5ev5IeiiKxyoiHCD3HHdWshemiPlYsgiGyKNcfsDdVOcJ3Q_Dln1rNltcIuakPScPnQAct9xuN4m0c_GkE1DX0TlQzZQFTdZlDA8lHFAPtwsBRuFFEB_ANnvQA8yjfrjlf3DfXG3OKBfRQXfbDMKLkTLzuhfOYUVjZqFS2bDEssYYIvX1gxcNyGPUKMp6HP_KCXd0WHAG6iqrt-eJgloWdalsROpT6eiPWm-flyAjWqbPbZG-hS_RgCnpaUnH52S9OJnGxXorExy8fRUZNYMe_ZFI9v6ALYbhTUrWvr7fhRU6ZJKvIGYdeU-SlHqVO4goMrTRIzkN5oQn2l9pi1x074aiZrSDHLqLKKkbDyg-K20L3PA=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-80e377f0-f87a-42ff-a7e4-446bb70ee7bb",
+                        "name": "calculate_quality_score",
+                        "response": {
+                          "final_score": 0.9,
+                          "breakdown": {
+                            "completeness": 9,
+                            "relevance": 10,
+                            "clarity": 9,
+                            "depth": 8
+                          },
+                          "weights_used": {
+                            "completeness": 0.25,
+                            "relevance": 0.25,
+                            "clarity": 0.25,
+                            "depth": 0.25
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-fd395ece-d027-4c12-93e8-7efe0cab9b4d",
+                        "args": {
+                          "iteration_count": 1,
+                          "critical_gaps_count": 0,
+                          "quality_score": 0.9,
+                          "medium_gaps_count": 2,
+                          "low_gaps_count": 1
+                        },
+                        "name": "decide_refinement"
+                      },
+                      "thought_signature": "CrMCAY89a1_9s2WV6-QZXX3zP_dIcd6PRwURTdnTAwdX-_HNeKem2cxGVDopOQeq8ZpyAl-Zlh_XFVY7ItcO5jbM8zpaqXxolXaVGppMTMQF8X94bU6a8sPrUjpnWGiFfUNIZ-lQQN1by_k5MS3TNR3TkCnr6o8rEatyOlfE5CvHMtQjcxuVb4jb_T_bTcu0hJv5uhVT3dAz-6Yz9gXLS9Pv9GUuEZSLseNWVILdVCHTmWQ5ouB3i3q3jnIdNWDyr5qkewCQ40p3Jn9W5Fqx8eyokYamdik3Wmb-gzABSDNZgsxxUsOGEhaH5F6qiiTsqShjRzAkIq9b_QCxASSPQ4lQmzejzQqXXcQY5K9zrcFBEZXHxxdTLk37Br2FBNLD8ZL74EvyK9kXwjxiUyvah3HrNMS6KA=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-fd395ece-d027-4c12-93e8-7efe0cab9b4d",
+                        "name": "decide_refinement",
+                        "response": {
+                          "needs_refinement": false,
+                          "reason": "Response meets all quality standards.",
+                          "triggered_rule": "quality_standards_met",
+                          "gap_summary": {
+                            "critical": 0,
+                            "medium": 2,
+                            "low": 1,
+                            "total": 3
+                          },
+                          "iteration_status": "1/2"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1766054415.684564
+        }
+      ],
+      "session_input": {
+        "app_name": "single_agent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1766054499.510774
+    },
+    {
+      "eval_id": "case1",
+      "conversation": [
+        {
+          "invocation_id": "e-453bb1fb-c4ac-42c6-aa48-c7517049937d",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What is mcp main mission"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-ab8eaeea-0a9f-41c7-81b5-f7aab1b2bb6e",
+                        "args": {
+                          "request": "mcp main mission"
+                        },
+                        "name": "websearch_agent"
+                      },
+                      "thought_signature": "CocCAY89a1-rSW22UzluNvwk7fDCaRadCeO_RsgW6u9tM9tGYQUD99SbWXtF5JIQuS2oERBaKXaXSx5gUPLYYdtPEn_vKJocZpvM5StQ0nAFF4AP1Gcnua8oOV3C9L7JZAi5SoLhA_bITdlbvCHkLpBnXnXomT8H5k6-kK0MS7LuzVPPHrc8taFCYjs-06x1sKPogjEH7wbKOiWFZGyJDxUwvs5mQuhtAGKOGCNBxtI5I_9wBpGhpYaf_n4muYgV0waxONauhgEcVr4ScBllnicH4fowPX-z_1qEP4gihQFgcNFMVEJjJqCwIL5F9IVcP-xFNI29YbeApITE9O3pw3ene3L2hSZtXo4="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-ab8eaeea-0a9f-41c7-81b5-f7aab1b2bb6e",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "The Model Context Protocol (MCP) is an open standard introduced by Anthropic in November 2024, with its main mission being to standardize the way artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources.\n\nKey aspects of MCP's mission include:\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-4737988f-9236-4124-933c-2bfbba7f1d25",
+                        "args": {
+                          "request": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, especially large language models (LLMs), integrate and share data with external tools, systems, and data sources. Key aspects of its mission include:\n\n*   **Bridging AI and external systems:** It acts as a universal connector, allowing AI applications to interact seamlessly with various data sources, tools, and services, eliminating the need for custom integrations.\n*   **Enabling dynamic context access:** MCP provides a standardized way for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information, overcoming the limitations of their training data.\n*   **Standardizing communication:** The protocol aims to address information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the context of a Multi-Agent Collaboration Protocol (also referred to as MCP), it enables multiple AI agents to work together efficiently towards a shared goal through communication, task delegation, and conflict resolution.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP addresses challenges of interoperability, scalability, and security, leading to more robust and modular AI architectures.\n\nEssentially, MCP's core mission is to enable AI models to transcend static knowledge and become dynamic agents capable of retrieving current information and taking action, thereby making them more accurate, useful, and automated in real-world applications."
+                        },
+                        "name": "critique_agent"
+                      },
+                      "thought_signature": "CswCAY89a19SMnFqSLmvaYqFHVl9YSC6HvwueCpak4jzlo9nmgWMmwyioRbwv6-VhLsQuK-0SxdTQiOHZ4agYSofIWSNKczOfRoAI7YSS1GaXQAG7jiAv2JAxnrBy_uE7obXnU3xKTOHwOHFuidb2UsOKsHGtnNj-y-25RgXxodfSq4-Ip11-6MMGJRBDx4u9j-JzcdbIbuwrinxpOStq0F5lkBJBbAyUXMrErb8QvXPNg0al_0pGjvUp3sULqXVOySpYx4N9P0wtdw28ZMdC2xdpI2xVOWVL5vOGfQnE6Ycms23OeW-cLlOnTKiPtas1KK4Eu02ggpyf21LOBSNTL1B26HrNvUm4Ozu8R9t9jZf5JrzLQKVuoeuqZ9m79kUYX0w8ULqeg7f_3jDiILPmWmHuQM3WS43HtlibucX5Ecj3FfDuMIH39PBqhrVJFI="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-4737988f-9236-4124-933c-2bfbba7f1d25",
+                        "name": "critique_agent",
+                        "response": {
+                          "completeness_score": 7,
+                          "relevance_score": 10,
+                          "clarity_score": 9,
+                          "depth_score": 7,
+                          "identified_gaps": [
+                            {
+                              "gap": "The response describes what MCP aims to do, but lacks details on the specific technical mechanisms, data formats, or API specifications that constitute the 'protocol' itself.",
+                              "severity": "critical"
+                            },
+                            {
+                              "gap": "While the mission states AI systems will integrate with external tools, concrete examples of how an LLM would specifically utilize MCP to interact with a particular tool or data source are missing.",
+                              "severity": "medium"
+                            },
+                            {
+                              "gap": "The response does not mention the current status of the Model Context Protocol (e.g., if it's a proposed standard, under development, or widely adopted) or who is developing/promoting it.",
+                              "severity": "low"
+                            }
+                          ],
+                          "follow_up_queries": [
+                            "What are the specific technical components, data formats, or API standards that define the Model Context Protocol?",
+                            "Can you provide a concrete example of how an LLM would use MCP to interact with a specific external database or software application?",
+                            "What is the current development status of the Model Context Protocol, and which organizations or entities are involved in its creation or promotion?"
+                          ],
+                          "reasoning": "The response effectively outlines the mission and key aspects of the Model Context Protocol, scoring high on relevance and clarity due to its well-structured points. However, its completeness and depth are moderate because it describes the 'what' and 'why' very well but lacks the 'how.' It doesn't delve into the technical specifications or concrete examples of the protocol in action, which are crucial for understanding a 'protocol.' This omission leaves critical gaps regarding the practical implementation and nature of MCP."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-0b91bd80-9535-4d80-8dd6-d6ad11c786ae",
+                        "args": {
+                          "depth_score": 7,
+                          "completeness_score": 7,
+                          "clarity_score": 9,
+                          "relevance_score": 10
+                        },
+                        "name": "calculate_quality_score"
+                      },
+                      "thought_signature": "CokCAY89a1_Ut8WXMEbadgecnVn0HeLce08yq12nQFDM1QYxecZaT7LD_jxOQy0-tOP2klk9Wb9Y4dy8MJQ1vnSPYPi3PxazMirpNm8zWMwjgSLuLGda1Pf4S0gh3z2PAN890PEDTi5wJ-7gHEgw_v8mRVJpKG_rM6mEVvzDFeFmDHvRZduiOcJr-oc0rSyjbYDUKJ2CTCQnhgRR4hW9YuNlo8t_TcbQ8iwLZUMjX0C8M6YlasyVoEaBc6ZbAgnxMqq5-HUzHSUX8pm00-ItPkw16s_Xj5qqT8tPHrmcJFMrhQvwFjcPMC79EpIU-mezkgME_kP-vWXU2X8a4UPzQYx8-TV2eOES6wq9bg=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-0b91bd80-9535-4d80-8dd6-d6ad11c786ae",
+                        "name": "calculate_quality_score",
+                        "response": {
+                          "final_score": 0.825,
+                          "breakdown": {
+                            "completeness": 7,
+                            "relevance": 10,
+                            "clarity": 9,
+                            "depth": 7
+                          },
+                          "weights_used": {
+                            "completeness": 0.25,
+                            "relevance": 0.25,
+                            "clarity": 0.25,
+                            "depth": 0.25
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-35b30fcd-8a85-477b-82fa-499dc72f1955",
+                        "args": {
+                          "medium_gaps_count": 1,
+                          "iteration_count": 0,
+                          "quality_score": 0.825,
+                          "low_gaps_count": 1,
+                          "critical_gaps_count": 1
+                        },
+                        "name": "decide_refinement"
+                      },
+                      "thought_signature": "CrMCAY89a1_Y-G4sE6AFpA6VSnRdc_RLelcV9bi6ipaQlaH0MX66k0W9MLz_Wysy_U2Th9vC22Y_kZPsuqzEewjt-uioESEX8yGVacKZ_5IgGHEQjdJF3vwyuy0hsYV1ETt2t18MLw0zXgMa_GPyUZzSkteZjSwGrp9TyuVArSt2qhm2O2SGvG11OjaECvCHhOJprWKW5ISoLnzNmEL1HdokQqwKWwLcmvsj3g5rX0VwCxQ_2PAy5QGxI_PBQX24N8NGqG4JQ_Mlt9IBkCc7pQSIp29j2PbTN1xdNMPiUMybgO3VJH83ujlpGX945u1guYUixhbhMs-oogD8yvaFy2GSzSwfaYknsbrfTma8w-asDTD9HZvPcSdlbNwTXGEw8lRvILHUvV5uqQ1YO5cKReABuo9M5w=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-35b30fcd-8a85-477b-82fa-499dc72f1955",
+                        "name": "decide_refinement",
+                        "response": {
+                          "needs_refinement": true,
+                          "reason": "Found 1 critical gap(s) that must be addressed.",
+                          "triggered_rule": "critical_gaps_present",
+                          "gap_summary": {
+                            "critical": 1,
+                            "medium": 1,
+                            "low": 1,
+                            "total": 3
+                          },
+                          "iteration_status": "0/2"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-2c23e2d0-fdde-4cc4-801d-2d39afefc342",
+                        "args": {
+                          "request": "Model Context Protocol technical components data formats API standards"
+                        },
+                        "name": "websearch_agent"
+                      },
+                      "thought_signature": "CvMFAY89a18yah3N_eZmEjvSf3LOAAd_6cBzbBUAuChkkbUse72peKsHI0lVGgxl4xEGk8QPekymKb_iBvESujNHLyww-Z-3P5YiZ2Bmbj8TX00doY7kMCci3ssnv5sE0Be8YWmL6dNfR2Ylrh505THIlJmbw87_D2-X9b0IZqTUzeCPsP4khHXt25BO2EjQkWuTC_AlarFhQAhhhF---vIn3LSbG6SXdgBZRfm9lHnhsyDiWT72XjXlqYsELX9Ghbkl1HKKyOo2PK117_-0WC-RUfIyAn6dSrKvToN0JpP8W00kccNnKBltXoRhKz9Ul0sVZw5VoZUuy0gbP3Gxpl7ff83mGNZJHSZ7q-F3b3azBlDkuYYRf2Eb4glTVdpGJ_-aH2zFCuhwSfonXuQwcbpxYcvjZKdn7ji2jHdRVZSB77NM-HUux20URReFbdDfT68m3J6akk2-ac1OixnDZNXl5kL3uQR58ls7wNjPlhPb0buHofrI22g5PNOvRuuDYSKrmo6EqRMAEZqsoOnYNDv4lis-m_8SOnYBDp1Q_BWP0bKcq-VHY1wxIZBuVmMwPxTZP-kNn3GHhwnAnuCGlPWjTJChY548wcD85GoZJmpR-8BI1mcaIsAb9rAP11BOtqJXeyIu_VdNg4CQEe9Ayu-B-So2sXTMku4AuV50896eNhk4l_DujU3ACnb4TEmWnT8_mbjj5dmQ7SuGdjlabdVGv3QCcCQlJIXk2IfXTleB1OjCoF1a-JPPwkT9h1W74QouACLKx36v-owTEtl1gMAdjh4qHfS07bkS_FWuitg8ctA00AdC5Y3wsm5kaS8rNgfNtLvzmTACqW16uuwB_cNzVs6dhpN93DRQeAjaQLMGSoknW8NV2TXg8NK-cQogIqkHA_36763HDF_wm3uf37TzAFm0vZ253Jrh2q0GEtZ_Rzi7g7fkG0T6apuojBmTu3NcJGCOqk4k11Q5ce9_bz7Rh6CY1LKk0KcjIYKf1Q5Zsrt_SjY="
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-e1327616-da43-4e70-8c08-c4e0c92dc2a5",
+                        "args": {
+                          "request": "LLM use case Model Context Protocol external database software application example"
+                        },
+                        "name": "websearch_agent"
+                      }
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-81930155-5d87-4ab5-8be9-7afee4ea41f9",
+                        "args": {
+                          "request": "Model Context Protocol development status organizations involved"
+                        },
+                        "name": "websearch_agent"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-2c23e2d0-fdde-4cc4-801d-2d39afefc342",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "The Model Context Protocol (MCP) is an open standard, introduced by Anthropic in November 2024, designed to standardize how Artificial Intelligence (AI) systems, particularly Large Language Models (LLMs), integrate and share data with external tools and services. It functions as a universal adapter, bridging AI models with diverse data sources and capabilities.\n\n### Technical Components\n\nThe MCP is structured around a client-server architecture, comprising several key components:\n\n*   **MCP Host:** This refers to the AI application or environment where the LLM resides, such as an AI-powered Integrated Development Environment (IDE) or a conversational AI.\n*   **MCP Client:** A component embedded within the Host application, responsible for managing communication with a specific MCP Server. It handles the protocol-level details and acts as an intermediary between the Host's logic and the external Server.\n*   **MCP Server:** This is an external service that provides context, data, or capabilities to the LLM.\n\nThe protocol itself is divided into two layers:\n*   **Data Layer:** This layer defines the JSON-RPC based protocol for client-server communication, including lifecycle management and core primitives.\n*   **Transport Layer:** This layer outlines the communication mechanisms and channels that facilitate data exchange between clients and servers, encompassing connection establishment, message framing, and authorization.\n\nMCP servers expose core functionalities through \"primitives\" to clients:\n*   **Tools:** These are executable functions that AI applications can invoke to perform specific actions, such as file operations, making API calls, or querying databases.\n*   **Resources:** These represent data sources that supply contextual information to AI applications. Examples include file contents, database records, API responses, live system data, images, and PDF documents.\n*   **Prompts:** These are reusable templates designed to structure interactions with language models, like system prompts or few-shot examples.\n\nAdditionally, Software Development Kits (SDKs) are provided to aid developers in building both MCP clients and servers.\n\n### Data Formats\n\nThe primary data format utilized within the Model Context Protocol is **JSON-RPC 2.0**, which serves as the underlying Remote Procedure Call (RPC) protocol for client-server communication in the data layer.\n\nFor **Resources**, MCP supports two main content types:\n*   **Text resources:** These contain UTF-8 encoded text data, suitable for source code, configuration files, log files, JSON/XML data, and plain text.\n*   **Binary resources:** These contain raw binary data, typically base64 encoded, and are used for formats such as images, PDFs, and audio/video files.\n\nResources are identified using **Uniform Resource Identifiers (URIs)**, following a format like `[protocol]://[host]/[path]`.\n\n### API Standards\n\nThe Model Context Protocol is an **open standard** that aims to provide a unified framework for AI integration, drawing inspiration from the Language Server Protocol. The base protocol's message format adheres to **JSON-RPC 2.0**.\n\nWhile the MCP itself does not enforce security at the protocol level, implementers are strongly advised to incorporate robust consent and authorization flows, clearly document security implications, apply appropriate access controls and data protections, and adhere to general security and privacy best practices in their integrations."
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "adk-e1327616-da43-4e70-8c08-c4e0c92dc2a5",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "Large Language Models (LLMs) are increasingly integrated with external databases and software applications to enhance their capabilities beyond their initial training data. This is achieved through various architectural patterns and protocols, enabling LLMs to access, process, and generate responses based on up-to-date and domain-specific information. Key approaches include Retrieval-Augmented Generation (RAG), Agentic AI, and the emerging Model Context Protocol (MCP).\n\n**1. Retrieval-Augmented Generation (RAG)**\nRAG is a widely adopted technique that augments an LLM's knowledge by retrieving relevant information from external data sources before generating a response. This helps mitigate issues like hallucinations and outdated information in LLMs.\n\n*   **How it works:**\n    1.  **Indexing:** External data (documents, database records) is processed, chunked, and converted into numerical representations called embeddings. These embeddings are stored in a vector database.\n    2.  **Retrieval:** When a user queries, the system retrieves the most relevant data chunks from the vector database based on the query's similarity to the stored embeddings.\n    3.  **Generation:** The retrieved information is then provided to the LLM along with the original query, allowing the LLM to generate a context-rich and accurate response.\n*   **Software Application Example:** Frameworks like **LangChain** simplify RAG implementation by providing components to connect to external sources like vector databases and other data repositories. For instance, a business intelligence chatbot might use RAG to query unstructured market reports stored in a vector database.\n\n**2. Agentic AI**\nAgentic AI systems empower LLMs to act as autonomous agents, dynamically deciding which external tools and data sources to query based on the user's intent.\n\n*   **How it works:** An LLM Agent Controller determines if a request requires data from a SQL database, a vector database, or an external API. It then executes the necessary queries or API calls and aggregates the responses.\n*   **Software Application Example:** A business intelligence chatbot using Agentic AI could retrieve customer transaction records from a relational database (e.g., PostgreSQL, MySQL), query unstructured market reports from a vector database (e.g., FAISS, Pinecone), and fetch real-time stock prices from an external API, then synthesize these into a comprehensive answer.\n\n**3. Model Context Protocol (MCP)**\nThe Model Context Protocol (MCP), spearheaded by Anthropic and OpenAI, is an open standard designed to standardize how LLMs connect to external tools, data sources, and APIs. It acts as a universal adapter, reducing the need for custom integrations for every use case.\n\n*   **How it works:** MCP employs a client-server architecture. An AI-powered application (MCP Host) runs an MCP client, which connects to multiple MCP servers. Each MCP server exposes various tools (e.g., to run SQL queries, make API calls, execute scripts) to interact with specific data sources like databases (SQL/NoSQL) and web services. The LLM analyzes the user's prompt, selects the appropriate tool(s) from the MCP client's list, and the MCP server executes them, returning the results to the LLM.\n*   **Software Application Example:** **Anthropic's Claude Desktop** is an early adopter, allowing its LLM to run MCP clients locally. Users can configure connections to MCP servers, enabling Claude to automatically query those servers if a conversation requires it, such as asking \"What's in this CSV file?\" and having the MCP server process the file. Another example could involve an LLM connected to a SQL database via MCP, enabling it to perform operations like summarizing large datasets through strategic queries rather than directly ingesting all data into its context window. MCP can expose database schemas, API schemas, and even access to Git repositories or issue trackers to LLMs.\n\n**Context Window and External Databases**\nThe LLM's context window is its working memory, determining how much information it can process at once. While advancements are increasing context window sizes, directly feeding large external datasets can be inefficient or lead to information overload. Therefore, strategies are employed to effectively use external databases:\n\n*   **Summarization and Intelligent Sampling:** When querying large databases, instead of presenting raw data, LLMs can be provided with strategic summaries, key statistics, or intelligently sampled data to fit within the context window while still deriving insights.\n*   **In-context Database:** Researchers are exploring the concept of an \"in-context database\" where LLMs themselves perform CRUD (Create, Read, Update, Delete) operations on dynamic structural data presented within their context, acting as a lightweight alternative or complement to traditional external databases, especially in RAG settings.\n\nThese approaches collectively allow LLMs to leverage vast amounts of external, dynamic information, making them more powerful and versatile in real-world applications."
+                        }
+                      }
+                    },
+                    {
+                      "function_response": {
+                        "id": "adk-81930155-5d87-4ab5-8be9-7afee4ea41f9",
+                        "name": "websearch_agent",
+                        "response": {
+                          "result": "The Model Context Protocol (MCP) is an open standard designed to facilitate seamless, secure, and two-way connections between artificial intelligence (AI) applications, particularly large language models (LLMs), and external data sources and tools. Introduced and open-sourced by Anthropic in November 2024, MCP acts as a universal adapter, standardizing the interaction between AI and diverse external systems.\n\n**Development Status:**\nThe Model Context Protocol was initially unveiled in November 2024. Since its introduction, MCP has been undergoing rapid evolution, with a planned next release scheduled for November 25, 2025, and a release candidate expected on November 11, 2025. Key areas of current development include:\n*   **Asynchronous Operations:** The protocol is being enhanced to support asynchronous operations, allowing servers to manage long-running tasks more efficiently.\n*   **Statelessness and Scalability:** Efforts are focused on improving statelessness and scalability to better support enterprise-level deployments of MCP servers.\n*   **MCP Registry:** A registry for MCP servers launched in preview in September 2025 and is moving towards general availability to provide a community-driven platform for discovering and sharing servers.\n*   **Technical Standardization:** A \"Standards Track\" on GitHub is maintained to transparently track proposals and their progression into the official MCP specification.\n\n**Organizations Involved:**\nA wide range of prominent organizations are involved in the development and adoption of the Model Context Protocol:\n*   **Anthropic:** As the creator, Anthropic introduced and open-sourced MCP. The protocol was developed by David Soria Parra and Justin Spahr-Summers at Anthropic.\n*   **Linux Foundation:** On December 9, 2025, the Linux Foundation announced the establishment of the Agentic AI Foundation (AAIF), with MCP being a foundational contribution.\n*   **OpenAI:** Has adopted MCP and contributed projects like ACP, Codex CLI, and SDKs to further the open agentic ecosystem. OpenAI is also a platinum member of the Agentic AI Foundation.\n*   **Google (including Google DeepMind and Google Cloud):** Adopted MCP, is a platinum member of the Agentic AI Foundation, and actively maintains the official Go SDK for MCP.\n*   **Block:** An early adopter that integrated MCP into its systems and is a founding contributor to the Agentic AI Foundation.\n*   **Microsoft:** Maintains the official C# SDK for MCP and is a platinum member of the Agentic AI Foundation.\n*   **Other Early Adopters and Development Tools:** Companies such as Apollo, Zed, Replit, Codeium, and Sourcegraph are working with MCP to enhance their platforms. Popular AI platforms like Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT have also adopted the protocol.\n*   **Community:** The development of MCP encourages active participation and feedback from the broader developer community through platforms like GitHub Discussions."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources. This open standard, introduced by Anthropic in November 2024, aims to bridge the gap between AI's internal knowledge and the dynamic, real-world information and functionalities available externally.\n\nKey aspects of MCP's mission include:\n\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of a Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\n**Technical Components, Data Formats, and API Standards:**\n\nMCP operates on a client-server architecture:\n*   **MCP Host:** The AI application or environment where the LLM resides (e.g., an AI-powered IDE).\n*   **MCP Client:** A component within the Host that manages communication with an MCP Server.\n*   **MCP Server:** An external service providing context, data, or capabilities to the LLM.\n\nThe protocol is divided into two layers:\n*   **Data Layer:** Defines JSON-RPC-based communication for lifecycle management and core primitives.\n*   **Transport Layer:** Outlines communication mechanisms and channels.\n\nMCP servers expose functionalities through \"primitives\":\n*   **Tools:** Executable functions (e.g., file operations, API calls, database queries).\n*   **Resources:** Data sources providing contextual information (e.g., file contents, database records, API responses). These are identified by Uniform Resource Identifiers (URIs).\n*   **Prompts:** Reusable templates for structuring LLM interactions.\n\nThe primary data format is **JSON-RPC 2.0** for client-server communication. Resources can be **UTF-8 encoded text** or **base64 encoded binary** (for images, PDFs, etc.). The MCP itself is an **open standard** drawing inspiration from the Language Server Protocol. Implementers are advised to incorporate robust security measures.\n\n**Concrete Examples of LLM Usage with MCP:**\n\nAn LLM can leverage MCP to interact with external systems in various ways:\n*   **Anthropic's Claude Desktop** uses local MCP clients to query MCP servers, enabling Claude to process files like CSVs based on user queries.\n*   An LLM connected to a **SQL database via MCP** can perform operations like summarizing large datasets through strategic queries, with MCP exposing database schemas. This allows the LLM to understand the database structure and formulate appropriate queries.\n*   MCP can also expose **API schemas, Git repositories, or issue trackers** directly to LLMs, enabling them to interact with these systems in a structured manner.\n\n**Development Status and Organizations Involved:**\n\nThe Model Context Protocol was introduced and open-sourced by **Anthropic** in November 2024, developed by David Soria Parra and Justin Spahr-Summers. Its development is rapid, with a planned next release and a release candidate in November 2025, focusing on asynchronous operations, statelessness, and scalability. An **MCP Registry** was launched in preview in September 2025.\n\nA wide range of prominent organizations are involved in its development and adoption:\n*   **Anthropic** (creator and open-sourcer)\n*   **Linux Foundation** (established the Agentic AI Foundation, with MCP as a foundational contribution)\n*   **OpenAI** (adopted MCP, contributed projects like ACP, Codex CLI, and SDKs, platinum member of Agentic AI Foundation)\n*   **Google** (including DeepMind and Google Cloud, platinum member of Agentic AI Foundation, maintains official Go SDK)\n*   **Block** (early adopter, founding contributor to Agentic AI Foundation)\n*   **Microsoft** (maintains official C# SDK, platinum member of Agentic AI Foundation)\n*   Other early adopters and development tools include **Apollo, Zed, Replit, Codeium, and Sourcegraph**.\n*   Popular AI platforms like **Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT** have also adopted the protocol. The broader developer community also actively participates through platforms like GitHub Discussions.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications.",
+                      "thought_signature": "CpsUAY89a1-c1y8C1mfSXFTtAzEPgRpZUPq5ZnRb_Qxp9k3GpYE2Xlzz1dpZHb0o7etjR3U0NKFXVx9oH4sQdSCCJlHt1-ErNql5jwNppwWl3NXd2oI2CI_N762PICb5fWRQhMxadHJmiftpwXbHIr8cxbHymRKDP_o96gCk5uY6GXEgWW2BeTAuJ0im5qGd0mF7X29LqldtWwhZjBktkVwG4ohgFRkVxu_zfimtdnOfyNUHrdw6OM4wEurLbxb5dbqxJ6aFSINLHXu8b5nDavlCx1uOEWibWu-eyg-7P0HdlmHh0XY_-tLoUL6zJVBSoQwfxYLlit1-OivfdpqPp9mDicbaSW_z-Oae60ATymCdpWvuDt8YLnbm-auPuFM3jc_Gms14OGE5DxDx0LFFTrDLjSf3rWucHGIIfE4DR_ZOD76GrruUcal3WpiR6imXbwGXIr2YeDwIx4PzqwE6thqyzE8POxERewqWisPLfCwo4uEe8Hj5llh7EdjQ0QtbsEjZ2jEYFgg5qkJIYvYOtcHVo2jmGrVr38hMbhDph7m-j7s_94tPYfnvslXC2urja6LDENRwJCNqbSVEjiZXEpxKyYTdwjI2WwBAL75aLMFDtJoS8WDL5KbH9zP9DL_p80xdyHwYD-p1MSY3V9yiZLEjTKAeLJA0I-JA3EyXUCtzu_oxhgThUxHftiWtHhQTyErL677SVSZYTPiWgc0M9A2o2rUViQheLZeIiR1U8nteHH-rN2KOgCe0i1SpppGydDntXhm1Flj_4KDjyChbIKBJVAdtBlvUlkvv2SiJ7_blaQlRAkSHjqGxtBPRCuwc2mm7TzaZgyXCstjUGLYOl3WxAJU4aLL4Cxh9TcD_goArbedUPUM0YdFTolEVSRD5iBp53XB61MtEZ3rbrUt0E9DXP59MFkuLI-Q41NYyggrX2c50AIUIBbg81mo54TAswW--iLO9FhygZtd2VG-0GfrkXmsjSS3OGCZcUEjIzQletTPevF7WGlH5sDsVYXfhViDHU_WnslK20vEAwB9E7n4Xh2cj514gsSu2vXD9bwoDtQIyqIYQAH1tGHwl2a4HyktP6lGBnkJPyO31Z0oa0nML25V98BCIPUiwtF115HMmXyPgJ_6MG0rKsRhrhaI-UiDGJ7OiAObhqns5Qs5PJrILwgxN1mzVZ6uHGl2smc9UhkWNZG6AfscvnpS1Nx2TdbEIDcd9tow7mSApCN3UA3rX4Rm2PYbWfbb8m1Vz8FXh2nAjP0AC5ok9KKCp00ikLkS2MTEsKRZ-9j5vfbtdWAVLAYIxKCDZIWdouBT7o8zwjTtNpuyzN_aOU3Hsfpl4Wu8tMIJ9nTYkeXFDSQWgy3lpowk3VuF48fbLGWlVY-6c6EtPZgFM2I7B7bJolxHtnCY3ZngO5uPwq0VyKR98MjdMiz85lsPW2V3iriDx0a56jBsaqaw2r-J26fXBrrJpRpgAvrNxamY-hP__okICb6DoxTNtG8TrhfvfWQzoj2zVPNNDueUq7gcv0MOtmOBtWlFCb8MuyuX2k9gph5svp9fDrY4N65c_V2lELb05jkCsWl0oF4ylLSI8LcVxz7fJ1_XrHnQ8PLBEQO0EnKqZdY_lAhUGrbbBLl-7AS0azDmcnqXq51RNyMEI20og2HfFOGNue3Ub0DZPLk9GCnDBxUy2UCmwrtnGu4paSk2Mm87HKtI0xvTHjGeptMxJYStz78RjRluIHP89LCxs6BnKK7TEjDKlMp8O7Z9zzSbFzpoAFdrDRstzML5WK2mPffbvyPIRF5qGgZxNZu33MkYwRMBIIuqG6m1DWK9_8gw0RmBzrPHN0QyzaJkHWnU5LrlFO33Vzk9xkanl1NYS0xNn8BOA8TB9b4q1214oVBBG9qZ1cIu4qoMKDtGK0aaTdLzlHMIk4nM8Z-UA5eIDIgTwH_cDFWZDP2rPt2kkacoIAT-PGXY-1ZvH54Ih_P3NsND_c_QZ99Dxc7cJHx0uKYc6h2JcGdR1pTUhA2xRvnhK3Q4-PpLnG59LMStox4ZJ9aFt03VCgo5U5ylcWZsns4Xnt7EaifASfPXB2h5uesoqoePJ9EXAQJGXEn3QlfIlonRl3ERO3ZoHwIHepTlUgicDco5WnqjSute8oCjED5ctT5kkMR6Ev7nxXecW3jwurzs6pzGNBhjCe1JyRzQIwgZf6t3iDGSZGAFQslcw08zXT4Ay-sUjSwkORTCO3CvamkNpbaoTvDjC9jpM79diADYHhzOlJf3uB3kVGDFd4IPf5jdFfVQpHMT9ijsCwGrHyBzrsRzkOdScIibLP5huPIFJsGbufVh4h9DKWyu1i2goSLq-XGu0XxFnQtcc6A9a0rsmwK1b2TfEGXbmcnnr4f8B0BPeYfiTOPpfKBdtK6Z8ygGv7PKM91DJfMz0e09RLx7NErQKr8Hi47bBZDN_IK5VV43AB3m5ZsnVEmM_-OhTtr7SPg8rd1g1xK_E_vhEPG-q9a6_KU6sBD6YN7VegkSFLwlKFhwdJcWHj5XyhZaBX6iqzF0qJRVhFbDAznNuzid6su1EnzG2EUOz04aX2mMTKL8ZfmuH8-enYLP-myPlkdoabTGGv9Ie4vu8Y9p8ZC2T8WmlF2SJctFgeQRCA2L3nDe8OSuXl8v7dTsu6lB8Og4JCNySNGQAuZWYIk5Y8TWAEAhBSpDUjpXkLCstGwhIXWhdQEH-leaGwTZhw4mq_b35FfKnPf7gHZuI2CE3xId1hDVrLIQn9hF7O0OqcwOrDnOV8cfCTgUwm0CZCMU3f423cyYaUpszkfDHtOdN4aXdyqm8o6XEjHewj4Dhg4L9yl4uOQNgYHvWIqzj1QQcP_SGNmeCRY_NBQEJvxdDQ_38jLaser9QcL039Xd7-ZMwcixAysWvT0r9ZsEDMJYbtgFL3H0_wesw29TdTYL06Gn4BwHoIDVub-jERbo13o9BQjN5IvO265AjhN_yVS3fjxHj-krCqMhuaRYVrn9iKrF2IQgBTnN3L8MCHz6dUN84vNX89iK4QwAPjyVXtoEYc5JeM12z59bfO9rXUL2ThTfSYK2wwx2RVERgJutkhbmS5S46qZ6fyJUmLlkMgf6qKgRy5E40fM3hATUArDre2RlJrkL5buSBU8L8CJX7z5HMTdx-JtBuEWLiYAvV4H17QJ61q82DUKR5mokd9tS2cIps-_SPw2avYyrADALBbfGb-8hVgUXDW9I61sQ1XjZ7QrxVkMqL1Lo_ka_FdhmueYYGf95rH4o30C9kO5s-RfwR3a_M6trtqPxjosN_n86T3yv-pgiz-bKEfNVSoy2Qu9pHEfkIkS_mWWdEUg2yqbMH--IqoX2xYMP8XR5xFJur6l3sybxRSg0Gq67_MpSAPl341CB-r5k6ASHfIGVF4H1byq9UhcHpxSu-shk_KcBxw5sZA1B4bfJqojlom_wGSA=="
+                    },
+                    {
+                      "function_call": {
+                        "id": "adk-bd3f7502-b8a6-49c3-ba52-7532438f09d4",
+                        "args": {
+                          "request": "The Model Context Protocol (MCP) has the main mission of standardizing how artificial intelligence (AI) systems, particularly large language models (LLMs), integrate and share data with external tools, systems, and data sources. This open standard, introduced by Anthropic in November 2024, aims to bridge the gap between AI's internal knowledge and the dynamic, real-world information and functionalities available externally.\n\nKey aspects of MCP's mission include:\n\n*   **Bridging AI and external systems:** MCP acts as a universal connector, allowing AI applications to seamlessly interact with various data sources, tools, and services. This eliminates the need for custom integrations for each connection, streamlining workflows for developers and enterprises.\n*   **Enabling dynamic context access:** While LLMs are powerful, they often struggle with real-time context outside their training data. MCP provides a standardized \"language\" for LLMs to communicate with external systems, enabling them to access current, real-world data and perform actions based on that information.\n*   **Standardizing communication:** The protocol aims to address the challenge of information silos by providing a universal interface for reading files, executing functions, and handling contextual prompts. It defines how AI clients and external servers communicate, ensuring consistency in messages, action descriptions, and result formats.\n*   **Facilitating multi-agent collaboration:** In the broader sense of a Multi-Agent Collaboration Protocol (also referred to by the acronym MCP), it enables multiple AI agents to work together in a coordinated and efficient manner towards a shared goal, by allowing them to communicate, delegate tasks, and resolve conflicts.\n*   **Promoting interoperability and scalability:** By creating an open, standardized way for LLMs to interface with diverse data and tools, MCP tackles challenges of interoperability, scalability, and security, paving the way for more robust and modular AI architectures.\n\n**Technical Components, Data Formats, and API Standards:**\n\nMCP operates on a client-server architecture:\n*   **MCP Host:** The AI application or environment where the LLM resides (e.g., an AI-powered IDE).\n*   **MCP Client:** A component within the Host that manages communication with an MCP Server.\n*   **MCP Server:** An external service providing context, data, or capabilities to the LLM.\n\nThe protocol is divided into two layers:\n*   **Data Layer:** Defines JSON-RPC-based communication for lifecycle management and core primitives.\n*   **Transport Layer:** Outlines communication mechanisms and channels.\n\nMCP servers expose functionalities through \"primitives\":\n*   **Tools:** Executable functions (e.g., file operations, API calls, database queries).\n*   **Resources:** Data sources providing contextual information (e.g., file contents, database records, API responses). These are identified by Uniform Resource Identifiers (URIs).\n*   **Prompts:** Reusable templates for structuring LLM interactions.\n\nThe primary data format is **JSON-RPC 2.0** for client-server communication. Resources can be **UTF-8 encoded text** or **base64 encoded binary** (for images, PDFs, etc.). The MCP itself is an **open standard** drawing inspiration from the Language Server Protocol. Implementers are advised to incorporate robust security measures.\n\n**Concrete Examples of LLM Usage with MCP:**\n\nAn LLM can leverage MCP to interact with external systems in various ways:\n*   **Anthropic's Claude Desktop** uses local MCP clients to query MCP servers, enabling Claude to process files like CSVs based on user queries.\n*   An LLM connected to a **SQL database via MCP** can perform operations like summarizing large datasets through strategic queries, with MCP exposing database schemas. This allows the LLM to understand the database structure and formulate appropriate queries.\n*   MCP can also expose **API schemas, Git repositories, or issue trackers** directly to LLMs, enabling them to interact with these systems in a structured manner.\n\n**Development Status and Organizations Involved:**\n\nThe Model Context Protocol was introduced and open-sourced by **Anthropic** in November 2024, developed by David Soria Parra and Justin Spahr-Summers. Its development is rapid, with a planned next release and a release candidate in November 2025, focusing on asynchronous operations, statelessness, and scalability. An **MCP Registry** was launched in preview in September 2025.\n\nA wide range of prominent organizations are involved in its development and adoption:\n*   **Anthropic** (creator and open-sourcer)\n*   **Linux Foundation** (established the Agentic AI Foundation, with MCP as a foundational contribution)\n*   **OpenAI** (adopted MCP, contributed projects like ACP, Codex CLI, and SDKs, platinum member of Agentic AI Foundation)\n*   **Google** (including DeepMind and Google Cloud, platinum member of Agentic AI Foundation, maintains official Go SDK)\n*   **Block** (early adopter, founding contributor to Agentic AI Foundation)\n*   **Microsoft** (maintains official C# SDK, platinum member of Agentic AI Foundation)\n*   Other early adopters and development tools include **Apollo, Zed, Replit, Codeium, and Sourcegraph**.\n*   Popular AI platforms like **Claude, Cursor, Microsoft Copilot, Gemini, VS Code, and ChatGPT** have also adopted the protocol. The broader developer community also actively participates through platforms like GitHub Discussions.\n\nIn essence, MCP's core mission is to empower AI models to move beyond static knowledge and become dynamic agents that can retrieve current information and take action, making them more accurate, useful, and automated in real-world applications."
+                        },
+                        "name": "critique_agent"
+                      },
+                      "thought_signature": "Cv8BAY89a1_0GelE8BGOGtXd89ErAZGmfP7S6JvPw9nbczNx7TlMtUmxyXs8XMQQKO8BOVijQvPx-Ngdfv70e5haa4jfDg-IPCzI1jwHCMy7UFybSAs6JuWT7iZnk_DeDvjibOJ-ekkJwPJGOQr_hyTkKSpnBRaat4qK8msP2rihUmcCFLZN4ALauUnxEHA8V3tjOiz6wyun0YScGrwn2fusFBgjQ0WKoZpiTS00k738dcbnTNBcW1i0xNy69ksimWPjXiU6AgYjvuLRPGYRf79CC9Uam8M-c3Hg4FTHbFAA8_RjsybMDAuNssVLKPN5Xtj8OyJj0rF2hE-R1RmkKZvi"
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-bd3f7502-b8a6-49c3-ba52-7532438f09d4",
+                        "name": "critique_agent",
+                        "response": {
+                          "completeness_score": 9,
+                          "relevance_score": 10,
+                          "clarity_score": 9,
+                          "depth_score": 8,
+                          "identified_gaps": [
+                            {
+                              "gap": "Lack of detailed explanation on recommended security measures within the MCP framework beyond a general advisory.",
+                              "severity": "medium"
+                            },
+                            {
+                              "gap": "The relationship and distinction between 'Model Context Protocol' (MCP) and the broader 'Multi-Agent Collaboration Protocol' (also referred to as MCP) could be clarified for better understanding.",
+                              "severity": "medium"
+                            },
+                            {
+                              "gap": "More concrete examples or structure of how 'Prompts' as primitives are used or defined within MCP.",
+                              "severity": "low"
+                            }
+                          ],
+                          "follow_up_queries": [
+                            "What specific security features or best practices are recommended within the MCP framework to ensure robust data protection and privacy when LLMs interact with external systems?",
+                            "Can you elaborate on the relationship between 'Model Context Protocol' and 'Multi-Agent Collaboration Protocol'? Is the former a subset or foundational component of the latter, or are they distinct but related concepts?"
+                          ],
+                          "reasoning": "The response provides a highly relevant and clear overview of the Model Context Protocol, covering its mission, technical aspects, and adoption. It is well-structured and easy to understand, earning high scores for relevance and clarity. While it offers good depth for an introductory text, it could benefit from more detailed information on security measures and a clearer explanation of the dual meaning of 'MCP' to fully address potential ambiguities and provide a more comprehensive understanding of the protocol's implications and scope."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-80e377f0-f87a-42ff-a7e4-446bb70ee7bb",
+                        "args": {
+                          "depth_score": 8,
+                          "completeness_score": 9,
+                          "clarity_score": 9,
+                          "relevance_score": 10
+                        },
+                        "name": "calculate_quality_score"
+                      },
+                      "thought_signature": "Cu8CAY89a1--i3EME9v2xZjzbhIqCOLH3tpK9m3jryem83Cp4HMMKJjHfpEqGLCWdRFtBF5AjNscCGho1-bKCWJ0mh_N4WWhPjkp2wCoOCDyfr6Mboi9hV76DXwYCR5ev5IeiiKxyoiHCD3HHdWshemiPlYsgiGyKNcfsDdVOcJ3Q_Dln1rNltcIuakPScPnQAct9xuN4m0c_GkE1DX0TlQzZQFTdZlDA8lHFAPtwsBRuFFEB_ANnvQA8yjfrjlf3DfXG3OKBfRQXfbDMKLkTLzuhfOYUVjZqFS2bDEssYYIvX1gxcNyGPUKMp6HP_KCXd0WHAG6iqrt-eJgloWdalsROpT6eiPWm-flyAjWqbPbZG-hS_RgCnpaUnH52S9OJnGxXorExy8fRUZNYMe_ZFI9v6ALYbhTUrWvr7fhRU6ZJKvIGYdeU-SlHqVO4goMrTRIzkN5oQn2l9pi1x074aiZrSDHLqLKKkbDyg-K20L3PA=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-80e377f0-f87a-42ff-a7e4-446bb70ee7bb",
+                        "name": "calculate_quality_score",
+                        "response": {
+                          "final_score": 0.9,
+                          "breakdown": {
+                            "completeness": 9,
+                            "relevance": 10,
+                            "clarity": 9,
+                            "depth": 8
+                          },
+                          "weights_used": {
+                            "completeness": 0.25,
+                            "relevance": 0.25,
+                            "clarity": 0.25,
+                            "depth": 0.25
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-fd395ece-d027-4c12-93e8-7efe0cab9b4d",
+                        "args": {
+                          "iteration_count": 1,
+                          "critical_gaps_count": 0,
+                          "quality_score": 0.9,
+                          "medium_gaps_count": 2,
+                          "low_gaps_count": 1
+                        },
+                        "name": "decide_refinement"
+                      },
+                      "thought_signature": "CrMCAY89a1_9s2WV6-QZXX3zP_dIcd6PRwURTdnTAwdX-_HNeKem2cxGVDopOQeq8ZpyAl-Zlh_XFVY7ItcO5jbM8zpaqXxolXaVGppMTMQF8X94bU6a8sPrUjpnWGiFfUNIZ-lQQN1by_k5MS3TNR3TkCnr6o8rEatyOlfE5CvHMtQjcxuVb4jb_T_bTcu0hJv5uhVT3dAz-6Yz9gXLS9Pv9GUuEZSLseNWVILdVCHTmWQ5ouB3i3q3jnIdNWDyr5qkewCQ40p3Jn9W5Fqx8eyokYamdik3Wmb-gzABSDNZgsxxUsOGEhaH5F6qiiTsqShjRzAkIq9b_QCxASSPQ4lQmzejzQqXXcQY5K9zrcFBEZXHxxdTLk37Br2FBNLD8ZL74EvyK9kXwjxiUyvah3HrNMS6KA=="
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "main_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-fd395ece-d027-4c12-93e8-7efe0cab9b4d",
+                        "name": "decide_refinement",
+                        "response": {
+                          "needs_refinement": false,
+                          "reason": "Response meets all quality standards.",
+                          "triggered_rule": "quality_standards_met",
+                          "gap_summary": {
+                            "critical": 0,
+                            "medium": 2,
+                            "low": 1,
+                            "total": 3
+                          },
+                          "iteration_status": "1/2"
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1766054415.684564
+        }
+      ],
+      "session_input": {
+        "app_name": "single_agent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1766054516.191071
+    }
+  ],
+  "creation_timestamp": 1766054367.3417861
+}

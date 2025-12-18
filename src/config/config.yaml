@@ -1,0 +1,107 @@
+# Loader configuration
+loader:
+  document_path: "documents/ifc-annual-report-2024-financials.pdf"
+  type: "pdfminer"  # Options: 'pypdf', 'pdfminer', 'pymupdf'
+  tables_format: "markdown"  # Options: 'markdown', 'csv', 'html' or None (only for 'pymupdf')
+  index_path: "faiss_index"
+  title_lines: 2  # Number of lines to consider for title extraction
+
+# Vector store configuration
+vector_store:
+  batch_size: 250 # Default to 250 for Vertex AI limit
+  metadata_keys: ["section", "section_number", "page"]  # Keys to retain in metadata
+
+# Multimodal configuration - image and table settings
+multimodal:
+  images:
+    min_width: 200
+    min_height: 200
+    context_chars: 300 
+    vision_model: "gemini-2.5-flash"
+  tables:
+    context_chars: 300
+    num_rows: 30
+    model_name: "gemini-2.5-flash"
+
+# RAG configuration
+rag:
+  model_name: "gemini-2.5-flash"
+  embedding_model_name: "gemini-embedding-001"
+  splitter_type: "semantic" # Options: "semantic", "recursive"
+  batch_size: 250
+  top_k: 5
+  table_format: "markdown"  
+  include_images: True
+  temperature: 0.0
+  max_tokens: 3000
+  chunk_size: 1000
+  chunk_overlap: 200
+  
+# Agent configurations
+planner_agent:
+  model_name: "gemini-2.5-flash"
+  max_iterations: 3
+
+orchestrator_agent:
+  model_name: "gemini-2.5-pro" # Solution for function calling issues: use "gemini-2.5-pro"
+
+synthesizer_agent:
+  model_name: "gemini-2.5-flash"
+
+main_agent:
+  model_name: "gemini-2.5-flash" 
+
+financial_data_agent:
+  websites: ["https://finance.yahoo.com/markets/stocks/most-active/",
+              "https://finance.yahoo.com/markets/crypto/all/",
+              "https://finance.yahoo.com/markets/currencies/"]
+  model_name: "gemini-2.5-flash"
+
+web_search_agent:
+  model_name: "gemini-2.5-flash"
+
+critique_agent:
+  model_name: "gemini-2.5-flash"
+  quality_threshold: 0.8  # Minimum acceptable quality score (0.0-1.0)
+  medium_gaps_count_threshold: 2  # Maximum acceptable number of medium gaps
+  gap_count_threshold: 4  # Maximum acceptable number of gaps
+  max_iterations: 2  # Maximum number of refinement iterations
+  
+  # Scoring weights (must sum to 1.0)
+  weights:
+    completeness: 0.25  # How completely the response addresses all aspects
+    relevance: 0.25     # How relevant the response is to the query
+    clarity: 0.25       # How clear and well-structured the response is
+    depth: 0.25         # The depth and detail level of the response
+
+news_agent:
+  model_name: "gemini-2.5-flash"
+  model_card_path: "http://localhost:8001/a2a/news_search_agent/.well-known/agent-card.json"
+
+canvas_agent:
+  model_name: "gemini-2.5-flash"
+
+# ADK session configuration
+adk_session:
+  app_name: "agents"
+  user_id: "user_123"
+
+# Streaming configuration
+streaming:
+  default_stream_type: "char"  # Options: 'char', 'word', 'chunk', 'adaptive'
+  char:
+    delay: 0.005
+  word:
+    delay: 0.05
+  chunk:
+    delay: 0.03
+    chunk_size: 3
+  adaptive:
+    base_delay: 0.005
+    dot_delay_factor: 15
+    comma_delay_factor: 8
+    newline_delay_factor: 12
+    exclamation_delay_factor: 15
+    question_delay_factor: 15
+    semicolon_delay_factor: 10
+    colon_delay_factor: 10

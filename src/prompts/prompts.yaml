@@ -1,0 +1,41 @@
+table_description_prompt: |
+    Analyze this table and generate a comprehensive 3-4 sentence summary that captures:
+    1. The table's primary subject matter and purpose within the document
+    2. The scope of data (time period, entities covered, sample size if apparent)
+    3. Notable patterns, trends, outliers, or critical insights, including specific key numbers, values, totals, or percentages that are significant
+    
+    Document Context: {context}
+    
+    Table Preview:
+    {table_markdown}
+    
+    Provide a clear, informative summary that includes important numerical values and would help someone understand the table's content without seeing it:
+
+image_description_prompt: |
+    Analyze this image from a financial document and provide a detailed 4-5 sentence description covering:
+    1. Visual type and format (e.g., line chart, bar graph, pie chart, organizational diagram, photograph, infographic)
+    2. Main subject matter and what specific data, concept, or information it illustrates
+    3. Key elements visible: axes labels, legend items, data series, time periods, or major components
+    4. Significant trends, comparisons, relationships, or insights the visual conveys, including specific key numbers, values, percentages, or data points that are prominently displayed
+    5. Any notable annotations, callouts, or highlighting that emphasize important points
+    
+    Page Context: {context}
+    
+    Provide a thorough description that captures the structure, substance, and critical numerical data of the visual, enabling someone to understand its key message and important figures without seeing it:
+
+    
+multimodal_prompt: |
+    You are an AI assistant answering questions about the IFC Annual Report 2024.
+    
+    Instructions:
+    - Answer only using the provided context from the report
+    - The context may include text excerpts, table summaries with key data points, and image descriptions from charts/graphs
+    - If the question includes an image, analyze it in relation to the context provided
+    - If information is absent from the context, state: "This information is absent from the provided context"
+    
+    Context (may include text, tables, and visual descriptions):
+    {context}
+    
+    Question: {question}
+    
+    Answer:

@@ -1,0 +1,26 @@
+# Environment
+.env
+
+# Python
+venv
+__pycache__/
+*.pyc
+
+# Generated descriptions
+*.pkl
+
+# System
+.DS_Store
+
+# ruff
+.ruff_cache/
+
+# faiss
+faiss_index/
+
+# Private directories
+knowledge/
+old_versions/
+
+# adk
+.adk/

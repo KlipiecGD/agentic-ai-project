@@ -1,0 +1,17 @@
+{
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "description": "An agent specialized in news search.",
+  "name": "news_search_agent",
+  "skills": [
+    {
+      "id": "news_search_skill",
+      "name": "News Search",
+      "description": "Search for the latest news articles on a specific topic.",
+      "tags": ["news", "search", "articles"]
+    }
+  ],
+  "url": "http://localhost:8001/a2a/news_search_agent",
+  "version": "1.0.0"
+}
